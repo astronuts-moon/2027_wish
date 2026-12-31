@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Happy New Year 2027 My Love ❤️</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Playfair Display & Poppins for romantic + modern legibility -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --heart-red: #e11d48;
+      --rose-main: #f43f5e;
+      --blush-pink: #fda4af;
+      --soft-petal: #ffe4e6;
+      --velvet-deep: #4c0519;
+      --velvet-mid: #881337;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      overflow-x: hidden;
+      background: radial-gradient(circle at 20% 20%, #fb7185 0%, #e11d48 32%, #881337 70%, #4c0519 100%);
+      color: #fff1f2;
+      perspective: 1200px;
+    }
+
+    .font-romantic {
+      font-family: 'Playfair Display', serif;
+    }
+
+    /* Animated Ambient Background Blobs */
+    .bg-orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(60px);
+      opacity: 0.45;
+      pointer-events: none;
+      z-index: 0;
+      animation: floatOrb 12s ease-in-out infinite alternate;
+    }
+
+    @keyframes floatOrb {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(30px, -40px) scale(1.15); }
+    }
+
+    /* Floating Background Hearts */
+    .floating-hearts-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .mini-heart {
+      position: absolute;
+      bottom: -40px;
+      color: rgba(255, 228, 230, 0.55);
+      filter: drop-shadow(0 6px 12px rgba(76, 5, 25, 0.35));
+      animation: riseHeart linear infinite;
+      will-change: transform, opacity;
+    }
+
+    @keyframes riseHeart {
+      0% {
+        transform: translateY(0) translateX(0) rotate(0deg) scale(0.7);
+        opacity: 0;
+      }
+      15% { opacity: 0.85; }
+      85% { opacity: 0.6; }
+      100% {
+        transform: translateY(-115vh) translateX(var(--drift, 30px)) rotate(360deg) scale(1.2);
+        opacity: 0;
+      }
+    }
+
+    /* Bokeh Sparkles */
+    .sparkle-dot {
+      position: fixed;
+      width: 6px;
+      height: 6px;
+      background: #fff;
+      border-radius: 50%;
+      box-shadow: 0 0 12px 4px rgba(253, 164, 175, 0.85);
+      pointer-events: none;
+      z-index: 1;
+      animation: twinkle 3s ease-in-out infinite;
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.15; transform: scale(0.6); }
+      50% { opacity: 0.95; transform: scale(1.3); }
+    }
+
+    /* =========================================
+       3D CLAYMORPHIC HEART GATE
+       ========================================= */
+    .heart-stage {
+      position: relative;
+      width: 240px;
+      height: 220px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transform-style: preserve-3d;
+      transition: transform 0.2s ease-out;
+    }
+
+    .heart-aura {
+      position: absolute;
+      width: 230px;
+      height: 230px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(253, 164, 175, 0.7) 0%, rgba(244, 63, 94, 0.25) 45%, transparent 72%);
+      filter: blur(18px);
+      animation: auraPulse 1.6s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    @keyframes auraPulse {
+      0%, 100% { transform: scale(0.95); opacity: 0.65; }
+      50% { transform: scale(1.2); opacity: 1; }
+    }
+
+    .heart-3d-wrapper {
+      position: relative;
+      width: 190px;
+      height: 175px;
+      animation: heartbeat 1.45s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+      transform-style: preserve-3d;
+      filter: drop-shadow(0 28px 36px rgba(76, 5, 25, 0.65));
+    }
+
+    .heart-stage:hover .heart-3d-wrapper {
+      animation-duration: 0.9s;
+    }
+
+    .heart-stage.zooming .heart-3d-wrapper {
+      animation: heartZoomThrough 0.85s cubic-bezier(0.68, -0.25, 0.265, 1.55) forwards;
+    }
+
+    @keyframes heartbeat {
+      0% { transform: scale(1) rotateX(8deg); }
+      14% { transform: scale(1.13) rotateX(12deg); }
+      28% { transform: scale(1.02) rotateX(8deg); }
+      42% { transform: scale(1.18) rotateX(14deg); }
+      70% { transform: scale(1) rotateX(8deg); }
+      100% { transform: scale(1) rotateX(8deg); }
+    }
+
+    @keyframes heartZoomThrough {
+      0% { transform: scale(1); opacity: 1; filter: drop-shadow(0 28px 36px rgba(76, 5, 25, 0.65)); }
+      35% { transform: scale(0.85); opacity: 1; }
+      100% { transform: scale(9); opacity: 0; filter: blur(8px); }
+    }
+
+    /* Claymorphic 3D layered SVG heart */
+    .heart-svg-main {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    /* =========================================
+       3D CLAY / GLASS CARDS
+       ========================================= */
+    .clay-card {
+      background: linear-gradient(145deg, rgba(255, 241, 242, 0.24) 0%, rgba(244, 63, 94, 0.16) 100%);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-radius: 32px;
+      border: 2px solid rgba(255, 228, 230, 0.48);
+      box-shadow:
+        0 25px 50px -12px rgba(76, 5, 25, 0.55),
+        inset 0 4px 10px rgba(255, 255, 255, 0.45),
+        inset 0 -8px 18px rgba(136, 19, 55, 0.35);
+      transform-style: preserve-3d;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease;
+    }
+
+    /* Tactile 3D Glossy Buttons */
+    .btn-3d {
+      position: relative;
+      border-radius: 20px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
+      cursor: pointer;
+      user-select: none;
+      overflow: hidden;
+    }
+
+    .btn-3d::before {
+      content: '';
+      position: absolute;
+      top: 3px;
+      left: 10%;
+      width: 80%;
+      height: 40%;
+      border-radius: 999px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.55) 0%, rgba(255,255,255,0) 100%);
+      pointer-events: none;
+    }
+
+    .btn-yes {
+      background: linear-gradient(180deg, #fb7185 0%, #e11d48 100%);
+      color: #fff;
+      border: 1.5px solid rgba(255, 228, 230, 0.6);
+      box-shadow:
+        0 10px 0 #9f1239,
+        0 18px 28px rgba(76, 5, 25, 0.5),
+        inset 0 2px 6px rgba(255, 255, 255, 0.5);
+    }
+
+    .btn-yes:hover {
+      filter: brightness(1.08);
+      transform: translateY(-2px);
+    }
+
+    .btn-yes:active {
+      transform: translateY(7px);
+      box-shadow:
+        0 3px 0 #9f1239,
+        0 8px 14px rgba(76, 5, 25, 0.45);
+    }
+
+    .btn-no {
+      background: linear-gradient(180deg, #ffe4e6 0%, #fda4af 100%);
+      color: #881337;
+      border: 1.5px solid rgba(255, 255, 255, 0.8);
+      box-shadow:
+        0 10px 0 #be123c,
+        0 18px 28px rgba(76, 5, 25, 0.38),
+        inset 0 2px 6px rgba(255, 255, 255, 0.85);
+    }
+
+    .btn-no:hover {
+      filter: brightness(1.04);
+      transform: translateY(-2px);
+    }
+
+    .btn-no:active {
+      transform: translateY(7px);
+      box-shadow:
+        0 3px 0 #be123c,
+        0 8px 14px rgba(76, 5, 25, 0.35);
+    }
+
+    .btn-gold {
+      background: linear-gradient(180deg, #fde68a 0%, #f59e0b 100%);
+      color: #4c0519;
+      border: 1.5px solid rgba(255, 251, 235, 0.85);
+      box-shadow:
+        0 8px 0 #b45309,
+        0 16px 26px rgba(76, 5, 25, 0.45),
+        inset 0 2px 6px rgba(255, 255, 255, 0.8);
+    }
+
+    .btn-gold:active {
+      transform: translateY(6px);
+      box-shadow: 0 2px 0 #b45309, 0 6px 12px rgba(76, 5, 25, 0.4);
+    }
+
+    /* Screen Transitions */
+    .screen {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+      z-index: 10;
+      overflow-y: auto;
+      transition: opacity 0.5s ease, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .screen.hidden-screen {
+      opacity: 0;
+      pointer-events: none;
+      transform: scale(0.92) translateY(20px);
+    }
+
+    /* 3D Golden-Rose Photo Frame (Wedding Ending) */
+    .frame-wedding {
+      background: linear-gradient(135deg, #fef3c7 0%, #f59e0b 25%, #fda4af 55%, #fde68a 80%, #be123c 100%);
+      padding: 10px;
+      border-radius: 28px;
+      box-shadow:
+        0 25px 50px rgba(76, 5, 25, 0.6),
+        0 0 35px rgba(253, 230, 138, 0.5),
+        inset 0 2px 8px rgba(255, 255, 255, 0.9);
+    }
+
+    /* 3D Blush-Pink Photo Frame (Living Together Ending) */
+    .frame-cozy {
+      background: linear-gradient(135deg, #fff1f2 0%, #fda4af 35%, #f43f5e 70%, #ffe4e6 100%);
+      padding: 10px;
+      border-radius: 28px;
+      box-shadow:
+        0 25px 50px rgba(76, 5, 25, 0.55),
+        0 0 30px rgba(253, 164, 175, 0.55),
+        inset 0 2px 8px rgba(255, 255, 255, 0.9);
+    }
+
+    .card-enter {
+      animation: cardSlideIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes cardSlideIn {
+      0% { opacity: 0; transform: rotateY(-18deg) translateX(50px) scale(0.9); }
+      100% { opacity: 1; transform: rotateY(0deg) translateX(0) scale(1); }
+    }
+
+    /* Particle Burst Canvas */
+    #fx-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 50;
+    }
+
+    /* Shimmer text */
+    .shimmer-text {
+      background: linear-gradient(90deg, #fff1f2 0%, #fde68a 35%, #fda4af 65%, #fff1f2 100%);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: shimmer 3.5s linear infinite;
+    }
+
+    @keyframes shimmer {
+      0% { background-position: 0% center; }
+      100% { background-position: 200% center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Ambient 3D Gradient Orbs -->
+  <div class="bg-orb w-80 h-80 bg-rose-400 top-[-60px] left-[-60px]"></div>
+  <div class="bg-orb w-96 h-96 bg-pink-300 bottom-[-80px] right-[-60px]" style="animation-delay: -4s;"></div>
+  <div class="bg-orb w-64 h-64 bg-red-600 top-[40%] left-[55%]" style="animation-delay: -7s;"></div>
+
+  <!-- Floating 3D Hearts & Bokeh Sparkles -->
+  <div id="floating-hearts" class="floating-hearts-layer"></div>
+  <div id="sparkles-layer"></div>
+
+  <!-- Confetti / Petal Explosion Canvas -->
+  <canvas id="fx-canvas"></canvas>
+
+  <!-- ===================================================
+       SCREEN 1: 3D INTERACTIVE HEART GATE
+       =================================================== -->
+  <section id="screen-landing" class="screen">
+    <div id="parallax-container" class="flex flex-col items-center justify-center text-center max-w-md w-full px-4">
+      <div class="mb-3 inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/15 backdrop-blur-md border border-white/30 text-xs sm:text-sm font-medium text-rose-100 shadow-inner">
+        <span>✨</span> Special Surprise For You <span>✨</span>
+      </div>
+
+      <h1 class="font-romantic text-3xl sm:text-5xl font-bold shimmer-text drop-shadow-lg leading-tight mb-6">
+        Happy New Year 2027<br />My Love ❤️
+      </h1>
+
+      <!-- 3D Glossy Claymorphic Heart -->
+      <div id="heart-gate" class="heart-stage my-2" role="button" tabindex="0" aria-label="Tap the 3D Heart to Enter">
+        <div class="heart-aura"></div>
+        <div class="heart-3d-wrapper">
+          <svg class="heart-svg-main" viewBox="0 0 200 185" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <!-- Main 3D Radial Clay Gradient -->
+              <radialGradient id="heart3dGrad" cx="35%" cy="28%" r="72%" fx="30%" fy="24%">
+                <stop offset="0%" stop-color="#ffe4e6" />
+                <stop offset="18%" stop-color="#fb7185" />
+                <stop offset="52%" stop-color="#e11d48" />
+                <stop offset="85%" stop-color="#9f1239" />
+                <stop offset="100%" stop-color="#4c0519" />
+              </radialGradient>
+              <!-- Specular Glossy Highlight -->
+              <radialGradient id="heartGloss" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#ffffff" stop-opacity="0.92" />
+                <stop offset="55%" stop-color="#ffe4e6" stop-opacity="0.35" />
+                <stop offset="100%" stop-color="#ffe4e6" stop-opacity="0" />
+              </radialGradient>
+              <!-- Bottom Rim Light -->
+              <linearGradient id="rimLight" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="60%" stop-color="transparent" />
+                <stop offset="100%" stop-color="#fda4af" stop-opacity="0.7" />
+              </linearGradient>
+            </defs>
+            <!-- Deep 3D Back Extrusion Layer -->
+            <path d="M100 176 C95 172 14 119 14 60 C14 27 40 6 70 6 C86 6 97 15 100 26 C103 15 114 6 130 6 C160 6 186 27 186 60 C186 119 105 172 100 176Z"
+                  fill="#670a25" transform="translate(0, 7)" />
+            <!-- Main Glossy 3D Heart Body -->
+            <path d="M100 170 C95 166 14 113 14 54 C14 21 40 0 70 0 C86 0 97 9 100 20 C103 9 114 0 130 0 C160 0 186 21 186 54 C186 113 105 166 100 170Z"
+                  fill="url(#heart3dGrad)" />
+            <!-- Rim Light Overlay -->
+            <path d="M100 170 C95 166 14 113 14 54 C14 21 40 0 70 0 C86 0 97 9 100 20 C103 9 114 0 130 0 C160 0 186 21 186 54 C186 113 105 166 100 170Z"
+                  fill="url(#rimLight)" />
+            <!-- Top-left Clay Gloss Bubble -->
+            <ellipse cx="62" cy="36" rx="22" ry="12" transform="rotate(-28 62 36)" fill="url(#heartGloss)" />
+            <!-- Secondary Tiny Specular Dot -->
+            <ellipse cx="44" cy="54" rx="6" ry="4" transform="rotate(-25 44 54)" fill="rgba(255,255,255,0.75)" />
+            <!-- Right Lobe Soft Reflection -->
+            <ellipse cx="142" cy="34" rx="14" ry="7" transform="rotate(24 142 34)" fill="rgba(255,228,230,0.45)" />
+          </svg>
+        </div>
+      </div>
+
+      <p class="mt-6 text-rose-100 text-sm sm:text-base font-medium animate-pulse tracking-wide flex items-center gap-2">
+        <span>👆</span> Tap the 3D Heart to Enter <span>💕</span>
+      </p>
+    </div>
+  </section>
+
+  <!-- ===================================================
+       SCREEN 2: 5 YES / NO LOVE QUIZ
+       =================================================== -->
+  <section id="screen-quiz" class="screen hidden-screen">
+    <div class="w-full max-w-md mx-auto">
+      <!-- Progress Bar Header -->
+      <div class="flex items-center justify-between text-xs sm:text-sm font-semibold text-rose-100 mb-2 px-1">
+        <span>Love Quiz 💌</span>
+        <span id="quiz-progress-text">Question 1 / 5</span>
+      </div>
+      <div class="w-full h-3.5 rounded-full bg-black/25 p-0.5 border border-white/25 shadow-inner mb-6 overflow-hidden">
+        <div id="quiz-progress-bar" class="h-full rounded-full bg-gradient-to-r from-pink-200 via-rose-400 to-yellow-200 shadow-[0_0_12px_rgba(253,164,175,0.9)] transition-all duration-500 ease-out" style="width: 20%;"></div>
+      </div>
+
+      <!-- 3D Clay/Glass Question Card -->
+      <div id="quiz-card" class="clay-card p-6 sm:p-8 text-center">
+        <div id="quiz-emoji" class="text-5xl sm:text-6xl mb-4 drop-shadow-md">💖</div>
+        <h2 id="quiz-question-text" class="text-lg sm:text-2xl font-bold text-white leading-snug mb-8 min-h-[92px] flex items-center justify-center drop-shadow">
+          <!-- Populated dynamically -->
+        </h2>
+
+        <!-- Two Tactile 3D Buttons -->
+        <div class="grid grid-cols-2 gap-4">
+          <button id="btn-answer-yes" class="btn-3d btn-yes py-4 text-base sm:text-lg">
+            YES 💕
+          </button>
+          <button id="btn-answer-no" class="btn-3d btn-no py-4 text-base sm:text-lg">
+            NO 🙈
+          </button>
+        </div>
+      </div>
+
+      <p class="text-center text-xs text-rose-100/80 mt-5">
+        Answer honestly, my love... a special 2027 surprise awaits! ✨
+      </p>
+    </div>
+  </section>
+
+  <!-- ===================================================
+       SCREEN 3: RESULT SCREEN (TWO PLAYFUL ENDINGS)
+       =================================================== -->
+  <section id="screen-result" class="screen hidden-screen">
+    <div class="w-full max-w-md mx-auto clay-card p-5 sm:p-7 text-center my-auto">
+      <div id="result-badge" class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider mb-3 shadow"></div>
+
+      <h2 id="result-title" class="font-romantic text-2xl sm:text-3xl font-bold shimmer-text mb-1.5"></h2>
+      <p id="result-subtitle" class="text-rose-100 text-xs sm:text-sm mb-4 leading-relaxed"></p>
+
+      <!-- 3D Photo Frame -->
+      <div id="result-frame" class="frame-wedding mx-auto max-w-[300px] w-full mb-4 transition-transform duration-300 hover:scale-[1.02]">
+        <div class="relative w-full aspect-[3/4] rounded-[20px] overflow-hidden bg-rose-950/60 flex items-center justify-center">
+          <img id="result-photo-img" src="" alt="Our Special 2027 Surprise" class="w-full h-full object-cover object-top" />
+        </div>
+      </div>
+
+      <p id="result-caption" class="text-xs italic text-rose-100/90 mb-5"></p>
+
+      <!-- Action Button -->
+      <div class="flex justify-center">
+        <button id="btn-play-again" class="btn-3d btn-yes px-6 py-3 text-sm flex items-center justify-center gap-2">
+          <span>Replay 🔄</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================
+       APPLICATION LOGIC
+       =================================================== -->
+  <script>
+    const WEDDING_PHOTO = 'Gemini_Generated_Image (15).jpeg';
+    const COZY_PHOTO = 'Gemini_Generated_Image (16).jpeg';
+
+    const DEFAULT_QUESTIONS = [
+      {
+        emoji: '🥰',
+        text: '2027-um eppovum en koodave santhoshama iruppiya? (Will you stay happy with me forever in 2027 too?)',
+        correct: 'yes'
+      },
+      {
+        emoji: '📸',
+        text: 'Naama rendu perum neraya cute memories create pannalama? (Shall we create lots of cute memories together?)',
+        correct: 'yes'
+      },
+      {
+        emoji: '🥺',
+        text: 'Enna evlo kovam vanthalum konjam nerathula samathanam aayiduviya? (Will you forgive me quickly even when you get mad?)',
+        correct: 'yes'
+      },
+      {
+        emoji: '🌹',
+        text: 'Unakku enoda love & care romba pudichirukka? (Do you love my care and affection?)',
+        correct: 'yes'
+      },
+      {
+        emoji: '💍',
+        text: 'Last question... en life partner ah varathukku ready ah? (Are you ready to be my life partner?)',
+        correct: 'yes'
+      }
+    ];
+
+    // App State
+    let state = {
+      questions: DEFAULT_QUESTIONS,
+      currentIndex: 0,
+      score: 0,
+      lastEnding: 'wedding'
+    };
+
+    // Elements
+    const screenLanding = document.getElementById('screen-landing');
+    const screenQuiz = document.getElementById('screen-quiz');
+    const screenResult = document.getElementById('screen-result');
+    const heartGate = document.getElementById('heart-gate');
+    const parallaxContainer = document.getElementById('parallax-container');
+
+    const quizCard = document.getElementById('quiz-card');
+    const quizEmoji = document.getElementById('quiz-emoji');
+    const quizQuestionText = document.getElementById('quiz-question-text');
+    const quizProgressText = document.getElementById('quiz-progress-text');
+    const quizProgressBar = document.getElementById('quiz-progress-bar');
+
+    // Generate Floating 3D Hearts & Sparkles
+    function initAmbientEffects() {
+      const heartsLayer = document.getElementById('floating-hearts');
+      const heartSymbols = ['❤️', '💖', '💕', '💗', '🌹', '✨'];
+      for (let i = 0; i < 22; i++) {
+        const el = document.createElement('div');
+        el.className = 'mini-heart';
+        el.textContent = heartSymbols[i % heartSymbols.length];
+        el.style.left = Math.random() * 100 + 'vw';
+        el.style.fontSize = (14 + Math.random() * 20) + 'px';
+        el.style.animationDuration = (9 + Math.random() * 10) + 's';
+        el.style.animationDelay = (-Math.random() * 12) + 's';
+        el.style.setProperty('--drift', (Math.random() * 80 - 40) + 'px');
+        heartsLayer.appendChild(el);
+      }
+
+      const sparklesLayer = document.getElementById('sparkles-layer');
+      for (let i = 0; i < 20; i++) {
+        const dot = document.createElement('div');
+        dot.className = 'sparkle-dot';
+        dot.style.left = Math.random() * 100 + 'vw';
+        dot.style.top = Math.random() * 100 + 'vh';
+        dot.style.animationDelay = (Math.random() * 3) + 's';
+        dot.style.transform = `scale(${0.4 + Math.random() * 0.9})`;
+        sparklesLayer.appendChild(dot);
+      }
+    }
+
+    // Subtle 3D Parallax Tilt on Landing
+    function handleParallax(x, y) {
+      const rx = ((y / window.innerHeight) - 0.5) * -14;
+      const ry = ((x / window.innerWidth) - 0.5) * 14;
+      heartGate.style.transform = `rotateX(${rx}deg) rotateY(${ry}deg)`;
+    }
+    window.addEventListener('mousemove', (e) => {
+      if (!screenLanding.classList.contains('hidden-screen')) {
+        handleParallax(e.clientX, e.clientY);
+      }
+    });
+    window.addEventListener('touchmove', (e) => {
+      if (!screenLanding.classList.contains('hidden-screen') && e.touches[0]) {
+        handleParallax(e.touches[0].clientX, e.touches[0].clientY);
+      }
+    }, { passive: true });
+
+    // =========================================
+    // CANVAS PARTICLE BURST (PETALS & CONFETTI)
+    // =========================================
+    const fxCanvas = document.getElementById('fx-canvas');
+    const fxCtx = fxCanvas.getContext('2d');
+    let particles = [];
+    let animFrame = null;
+
+    function resizeFxCanvas() {
+      fxCanvas.width = window.innerWidth;
+      fxCanvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeFxCanvas);
+    resizeFxCanvas();
+
+    function spawnBurst(count = 90, palette = ['#e11d48', '#f43f5e', '#fda4af', '#ffe4e6', '#fde68a']) {
+      const cx = window.innerWidth / 2;
+      const cy = window.innerHeight / 2;
+      for (let i = 0; i < count; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const speed = 4 + Math.random() * 11;
+        particles.push({
+          x: cx,
+          y: cy,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - 3,
+          size: 6 + Math.random() * 9,
+          color: palette[Math.floor(Math.random() * palette.length)],
+          rotation: Math.random() * Math.PI * 2,
+          rotSpeed: (Math.random() - 0.5) * 0.2,
+          life: 1,
+          decay: 0.008 + Math.random() * 0.01,
+          shape: Math.random() > 0.45 ? 'heart' : 'petal'
+        });
+      }
+      if (!animFrame) updateParticles();
+    }
+
+    function drawMiniHeart(ctx, x, y, size, color, rot) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(rot);
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      const s = size / 2;
+      ctx.moveTo(0, s * 0.6);
+      ctx.bezierCurveTo(-s * 1.2, -s * 0.2, -s * 0.8, -s * 1.3, 0, -s * 0.4);
+      ctx.bezierCurveTo(s * 0.8, -s * 1.3, s * 1.2, -s * 0.2, 0, s * 0.6);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function updateParticles() {
+      fxCtx.clearRect(0, 0, fxCanvas.width, fxCanvas.height);
+      particles = particles.filter(p => p.life > 0);
+      for (const p of particles) {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.16; // gentle gravity
+        p.rotation += p.rotSpeed;
+        p.life -= p.decay;
+
+        fxCtx.globalAlpha = Math.max(0, p.life);
+        if (p.shape === 'heart') {
+          drawMiniHeart(fxCtx, p.x, p.y, p.size * 1.25, p.color, p.rotation);
+        } else {
+          fxCtx.save();
+          fxCtx.translate(p.x, p.y);
+          fxCtx.rotate(p.rotation);
+          fxCtx.fillStyle = p.color;
+          fxCtx.beginPath();
+          fxCtx.ellipse(0, 0, p.size, p.size * 0.55, 0, 0, Math.PI * 2);
+          fxCtx.fill();
+          fxCtx.restore();
+        }
+      }
+      fxCtx.globalAlpha = 1;
+      if (particles.length > 0) {
+        animFrame = requestAnimationFrame(updateParticles);
+      } else {
+        animFrame = null;
+      }
+    }
+
+    // =========================================
+    // SCREEN NAVIGATION & QUIZ LOGIC
+    // =========================================
+    function showScreen(screen) {
+      [screenLanding, screenQuiz, screenResult].forEach(s => s.classList.add('hidden-screen'));
+      screen.classList.remove('hidden-screen');
+    }
+
+    function enterQuiz() {
+      if (heartGate.classList.contains('zooming')) return;
+      heartGate.classList.add('zooming');
+      spawnBurst(110);
+      setTimeout(() => {
+        state.currentIndex = 0;
+        state.score = 0;
+        renderQuestion();
+        showScreen(screenQuiz);
+        heartGate.classList.remove('zooming');
+      }, 650);
+    }
+
+    heartGate.addEventListener('click', enterQuiz);
+    heartGate.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') enterQuiz();
+    });
+
+    function renderQuestion() {
+      const q = state.questions[state.currentIndex];
+      quizEmoji.textContent = q.emoji || '💖';
+      quizQuestionText.textContent = q.text;
+      quizProgressText.textContent = `Question ${state.currentIndex + 1} / 5`;
+      quizProgressBar.style.width = `${((state.currentIndex + 1) / 5) * 100}%`;
+
+      // Re-trigger 3D card flip/slide animation
+      quizCard.classList.remove('card-enter');
+      void quizCard.offsetWidth;
+      quizCard.classList.add('card-enter');
+    }
+
+    function handleAnswer(choice) {
+      const q = state.questions[state.currentIndex];
+      if (choice === q.correct) {
+        state.score++;
+        spawnBurst(30, ['#fda4af', '#ffe4e6', '#fde68a', '#f43f5e']);
+      }
+      if (state.currentIndex < 4) {
+        state.currentIndex++;
+        setTimeout(renderQuestion, 180);
+      } else {
+        setTimeout(showResult, 220);
+      }
+    }
+
+    document.getElementById('btn-answer-yes').addEventListener('click', () => handleAnswer('yes'));
+    document.getElementById('btn-answer-no').addEventListener('click', () => handleAnswer('no'));
+
+    function renderResultPhoto() {
+      const img = document.getElementById('result-photo-img');
+      if (state.lastEnding === 'wedding') {
+        img.src = WEDDING_PHOTO;
+        img.alt = 'Our Future Wedding & Proposal';
+      } else {
+        img.src = COZY_PHOTO;
+        img.alt = 'Living Together & Cute Surprise';
+      }
+    }
+
+    function showResult() {
+      const badge = document.getElementById('result-badge');
+      const title = document.getElementById('result-title');
+      const subtitle = document.getElementById('result-subtitle');
+      const frame = document.getElementById('result-frame');
+      const caption = document.getElementById('result-caption');
+
+      if (state.score === 5) {
+        state.lastEnding = 'wedding';
+        badge.className = 'inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider mb-3 shadow bg-amber-300 text-rose-950';
+        badge.textContent = '5/5 Perfect Love Score 💍';
+        title.textContent = 'YAY! 5/5 Perfect Score! 💍✨';
+        subtitle.textContent = "Welcome to our 2027 & Forever — Here's a glimpse of our Future Wedding!";
+        frame.className = 'frame-wedding mx-auto max-w-[300px] w-full mb-4 transition-transform duration-300 hover:scale-[1.02]';
+        caption.textContent = '"With you, every New Year feels like the start of forever." ❤️';
+        spawnBurst(140, ['#fde68a', '#f59e0b', '#fb7185', '#e11d48', '#fff1f2']);
+        setTimeout(() => spawnBurst(90, ['#fde68a', '#fda4af', '#f43f5e']), 600);
+      } else {
+        state.lastEnding = 'cozy';
+        badge.className = 'inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider mb-3 shadow bg-pink-200 text-rose-900';
+        badge.textContent = `Score: ${state.score}/5 • Playful Ending 😜`;
+        title.textContent = 'Oops! Missed a few... 😜💕';
+        subtitle.textContent = 'Wedding ah? First konjam naal living together + cute surprise ready! Happy New Year 2027!';
+        frame.className = 'frame-cozy mx-auto max-w-[300px] w-full mb-4 transition-transform duration-300 hover:scale-[1.02]';
+        caption.textContent = '"Still stuck with me forever — no escape in 2027!" 😘';
+        spawnBurst(85, ['#fda4af', '#ffe4e6', '#fb7185', '#f43f5e']);
+      }
+
+      renderResultPhoto();
+      showScreen(screenResult);
+    }
+
+    document.getElementById('btn-play-again').addEventListener('click', () => {
+      state.currentIndex = 0;
+      state.score = 0;
+      showScreen(screenLanding);
+    });
+
+    // Boot
+    window.addEventListener('load', () => {
+      initAmbientEffects();
+    });
+  </script>
+</body>
+</html>
